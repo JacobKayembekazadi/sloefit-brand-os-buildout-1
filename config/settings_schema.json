@@ -153,21 +153,6 @@
         "label": "YouTube URL"
       }
     ]
-  },
-  {
-    "name": "Checkout",
-    "settings": [
-      {
-        "type": "header",
-        "content": "Checkout Settings"
-      },
-      {
-        "type": "checkbox",
-        "id": "checkout_logo_image",
-        "label": "Use custom logo on checkout",
-        "default": false
-      }
-    ]
   }
 ]
 
