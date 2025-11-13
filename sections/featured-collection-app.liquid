@@ -1,0 +1,86 @@
+<section class="py-24" style="background-color: var(--color-bg-card); border-top: 1px solid var(--color-bg-border); border-bottom: 1px solid var(--color-bg-border);">
+  <div class="container">
+    <div class="grid grid-cols-2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; align-items: center;">
+      
+      <div style="text-align: center;">
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); line-height: 1.2;">
+          {{ section.settings.heading }}
+        </h2>
+        
+        {% if section.settings.description != blank %}
+          <p style="font-size: 1.125rem; color: var(--color-text-body); line-height: 1.75; margin-top: 1.5rem;">
+            {{ section.settings.description }}
+          </p>
+        {% endif %}
+        
+        {% if section.settings.button_text != blank %}
+          <div style="margin-top: 2.5rem;">
+            <a href="{{ section.settings.button_link }}" class="btn btn-secondary">
+              {{ section.settings.button_text }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Image/Placeholder -->
+      <div style="background-color: var(--color-bg-border); border-radius: var(--border-radius-card); height: 384px; width: 100%; display: flex; align-items: center; justify-content: center;">
+        {% if section.settings.image != blank %}
+          <img src="{{ section.settings.image | img_url: '800x' }}" alt="{{ section.settings.heading }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--border-radius-card);">
+        {% else %}
+          <span style="color: var(--color-text-body); opacity: 0.5; font-size: 1.125rem;">[Image of App Interface]</span>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    .grid-cols-2 {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Collection - App",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Personal AI Trainer"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Stop guessing. Our AI coach analyzes your performance, adapts your workouts, and provides real-time feedback, all from your phone. It's like having a world-class trainer in your pocket, 24/7."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Learn More About The App"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection - App"
+    }
+  ]
+}
+{% endschema %}
+

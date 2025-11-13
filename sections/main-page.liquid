@@ -1,0 +1,23 @@
+<section class="py-24" style="background-color: var(--color-bg-default);">
+  <div class="container" style="max-width: 900px;">
+    
+    <h1 class="text-center" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); margin-bottom: 3rem;">
+      {{ page.title }}
+    </h1>
+
+    <div class="card" style="padding: 3rem;">
+      <div style="color: var(--color-text-body); line-height: 1.75;">
+        {{ page.content }}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}
+

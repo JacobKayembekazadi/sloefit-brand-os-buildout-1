@@ -1,0 +1,60 @@
+<section class="py-24" style="background-color: var(--color-bg-card); border-top: 1px solid var(--color-bg-border); border-bottom: 1px solid var(--color-bg-border);">
+  <div class="container text-center" style="max-width: 768px;">
+    
+    <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); line-height: 1.2;">
+      {{ section.settings.heading }}
+    </h2>
+    
+    {% if section.settings.description != blank %}
+      <p style="font-size: 1.125rem; color: var(--color-text-body); line-height: 1.75; margin-top: 1.5rem;">
+        {{ section.settings.description }}
+      </p>
+    {% endif %}
+    
+    {% if section.settings.button_text != blank %}
+      <div style="margin-top: 2.5rem;">
+        <a href="{{ section.settings.button_link }}" class="btn btn-secondary">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Story Snippet",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We Make Fitness Simple."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Our mission is to create a single, holistic ecosystem for your health. No more conflicting advice, no more disjointed apps and supplements. Just one platform, one goal: your peak performance."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Discover Our Mission"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story Snippet"
+    }
+  ]
+}
+{% endschema %}
+

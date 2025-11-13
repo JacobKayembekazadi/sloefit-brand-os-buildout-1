@@ -1,0 +1,59 @@
+<section class="py-32 md:py-48 text-center" style="background-color: var(--color-bg-default);">
+  <div class="container">
+    <h1 style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); line-height: 1.2;">
+      {{ section.settings.heading }}
+    </h1>
+    
+    {% if section.settings.subheading != blank %}
+      <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: var(--color-text-body); line-height: 1.75; margin-top: 1.5rem; max-width: 672px; margin-left: auto; margin-right: auto;">
+        {{ section.settings.subheading }}
+      </p>
+    {% endif %}
+    
+    {% if section.settings.button_text != blank %}
+      <div style="margin-top: 2.5rem;">
+        <a href="{{ section.settings.button_link }}" class="btn btn-primary btn-lg">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Train Like No One's Watching"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "The future of fitness is here. A fully integrated ecosystem of performance supplements and AI-powered personal training."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Discover Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section"
+    }
+  ]
+}
+{% endschema %}
+

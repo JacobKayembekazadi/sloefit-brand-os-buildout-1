@@ -1,0 +1,141 @@
+<section class="py-24" style="background-color: var(--color-bg-default);">
+  <div class="container">
+    
+    <h2 class="text-center" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); line-height: 1.2;">
+      {{ section.settings.heading }}
+    </h2>
+    
+    <div class="grid grid-cols-2 mt-16" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 4rem;">
+      
+      {% if section.settings.collection != blank %}
+        {% assign collection = collections[section.settings.collection] %}
+        {% for product in collection.products limit: section.settings.products_to_show %}
+          
+          <div class="card product-card">
+            <div class="product-card-image">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+              {% else %}
+                <span style="color: var(--color-text-body); opacity: 0.5; font-size: 1.125rem; position: relative; z-index: 10;">[Product Image]</span>
+              {% endif %}
+            </div>
+            
+            <div class="p-6">
+              <h3 style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings);">
+                {{ product.title }}
+              </h3>
+              
+              <p style="font-size: 1.125rem; color: var(--color-text-body); margin-top: 0.5rem;">
+                {{ product.price | money }}
+              </p>
+              
+              <a href="{{ product.url }}" class="btn btn-primary" style="margin-top: 1.25rem; display: inline-block; font-size: 0.875rem;">
+                View Product
+              </a>
+            </div>
+          </div>
+          
+        {% endfor %}
+      {% else %}
+        <!-- Placeholder products if no collection selected -->
+        <div class="card product-card">
+          <div class="product-card-image">
+            <span style="color: var(--color-text-body); opacity: 0.5; font-size: 1.125rem; position: relative; z-index: 10;">[Product Image]</span>
+          </div>
+          <div class="p-6">
+            <h3 style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings);">
+              Sloe Fit: Edge
+            </h3>
+            <p style="font-size: 1.125rem; color: var(--color-text-body); margin-top: 0.5rem;">
+              $44.99
+            </p>
+            <a href="#" class="btn btn-primary" style="margin-top: 1.25rem; display: inline-block; font-size: 0.875rem;">
+              View Product
+            </a>
+          </div>
+        </div>
+        
+        <div class="card product-card">
+          <div class="product-card-image">
+            <span style="color: var(--color-text-body); opacity: 0.5; font-size: 1.125rem; position: relative; z-index: 10;">[Product Image]</span>
+          </div>
+          <div class="p-6">
+            <h3 style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings);">
+              Sloe Fit: Recover
+            </h3>
+            <p style="font-size: 1.125rem; color: var(--color-text-body); margin-top: 0.5rem;">
+              $39.99
+            </p>
+            <a href="#" class="btn btn-primary" style="margin-top: 1.25rem; display: inline-block; font-size: 0.875rem;">
+              View Product
+            </a>
+          </div>
+        </div>
+      {% endif %}
+      
+    </div>
+    
+    {% if section.settings.button_text != blank %}
+      <div class="text-center mt-16">
+        <a href="{{ section.settings.button_link }}" class="btn btn-primary btn-lg">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+    
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    .grid-cols-2 {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fuel Your Performance"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Number of products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop All"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}
+

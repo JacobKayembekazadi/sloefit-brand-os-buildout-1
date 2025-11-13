@@ -1,0 +1,84 @@
+<section class="py-24" style="background-color: var(--color-bg-default);">
+  <div class="container">
+    <div class="grid grid-cols-2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; align-items: start;">
+      
+      <!-- Product Images -->
+      <div>
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}" style="width: 100%; border-radius: var(--border-radius-card);">
+        {% endif %}
+      </div>
+
+      <!-- Product Info -->
+      <div>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings);">
+          {{ product.title }}
+        </h1>
+        
+        <div style="margin-top: 1rem;">
+          <span style="font-size: 1.5rem; color: var(--color-text-headings); font-weight: 700;">
+            {{ product.price | money }}
+          </span>
+        </div>
+
+        {% if product.description != blank %}
+          <div style="margin-top: 1.5rem; color: var(--color-text-body); line-height: 1.75;">
+            {{ product.description }}
+          </div>
+        {% endif %}
+
+        {% form 'product', product %}
+          <div style="margin-top: 2rem;">
+            
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; margin-bottom: 0.5rem; color: var(--color-text-headings); font-weight: 700;">
+                    {{ option.name }}
+                  </label>
+                  <select name="options[{{ option.name | escape }}]" style="width: 100%; padding: 12px; background-color: var(--color-bg-card); border: 1px solid var(--color-bg-border); border-radius: var(--border-radius-btn); color: var(--color-text-body);">
+                    {% for value in option.values %}
+                      <option value="{{ value | escape }}">{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              {% endfor %}
+            {% endunless %}
+
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; margin-bottom: 0.5rem; color: var(--color-text-headings); font-weight: 700;">
+                Quantity
+              </label>
+              <input type="number" name="quantity" value="1" min="1" style="width: 100px; padding: 12px; background-color: var(--color-bg-card); border: 1px solid var(--color-bg-border); border-radius: var(--border-radius-btn); color: var(--color-text-body);">
+            </div>
+
+            <button type="submit" name="add" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;" {% unless product.available %}disabled{% endunless %}>
+              {% if product.available %}
+                Add to Cart
+              {% else %}
+                Sold Out
+              {% endif %}
+            </button>
+          </div>
+        {% endform %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    .grid-cols-2 {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}
+

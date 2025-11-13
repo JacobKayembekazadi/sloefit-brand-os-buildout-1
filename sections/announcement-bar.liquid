@@ -1,0 +1,28 @@
+{% if section.settings.show_announcement %}
+<div class="announcement-bar">
+  <div class="container">
+    <p>{{ section.settings.announcement_text }}</p>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free Shipping On Orders Over $50"
+    }
+  ]
+}
+{% endschema %}
+

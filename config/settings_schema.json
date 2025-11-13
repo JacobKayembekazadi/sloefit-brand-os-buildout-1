@@ -1,0 +1,173 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Sloe Fit",
+    "theme_version": "1.0.0",
+    "theme_author": "Sloe Fit",
+    "theme_documentation_url": "https://sloefit.com",
+    "theme_support_url": "https://sloefit.com/support"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color",
+        "default": "#00FF00"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Color",
+        "default": "#32CD32"
+      },
+      {
+        "type": "header",
+        "content": "Text Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_text_headings",
+        "label": "Headings Color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text_body",
+        "label": "Body Text Color",
+        "default": "#FAFAFA"
+      },
+      {
+        "type": "color",
+        "id": "color_text_on_primary",
+        "label": "Text on Primary Color",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Background Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_default",
+        "label": "Default Background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_card",
+        "label": "Card Background",
+        "default": "#121212"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_border",
+        "label": "Border Color",
+        "default": "#222222"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Font Settings"
+      },
+      {
+        "type": "paragraph",
+        "content": "This theme uses the Inter font family by default. You can customize typography in the theme CSS file."
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Container Settings"
+      },
+      {
+        "type": "range",
+        "id": "container_width",
+        "label": "Max Container Width",
+        "min": 1000,
+        "max": 1600,
+        "step": 50,
+        "unit": "px",
+        "default": 1200
+      },
+      {
+        "type": "range",
+        "id": "page_padding",
+        "label": "Page Padding",
+        "min": 16,
+        "max": 48,
+        "step": 4,
+        "unit": "px",
+        "default": 24
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social Media Accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "Twitter / X URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      }
+    ]
+  },
+  {
+    "name": "Checkout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Checkout Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "checkout_logo_image",
+        "label": "Use custom logo on checkout",
+        "default": false
+      }
+    ]
+  }
+]
+

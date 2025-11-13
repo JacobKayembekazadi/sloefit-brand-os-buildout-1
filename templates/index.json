@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Train Like No One's Watching",
+        "subheading": "The future of fitness is here. A fully integrated ecosystem of performance supplements and AI-powered personal training.",
+        "button_text": "Discover Now",
+        "button_link": "/collections/all"
+      }
+    },
+    "featured_collection_app": {
+      "type": "featured-collection-app",
+      "settings": {
+        "heading": "Your Personal AI Trainer",
+        "description": "Stop guessing. Our AI coach analyzes your performance, adapts your workouts, and provides real-time feedback, all from your phone. It's like having a world-class trainer in your pocket, 24/7.",
+        "button_text": "Learn More About The App",
+        "button_link": "/pages/app"
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Fuel Your Performance",
+        "products_to_show": 2,
+        "button_text": "Shop All",
+        "button_link": "/collections/all"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "heading": "We Make Fitness Simple.",
+        "description": "Our mission is to create a single, holistic ecosystem for your health. No more conflicting advice, no more disjointed apps and supplements. Just one platform, one goal: your peak performance.",
+        "button_text": "Discover Our Mission",
+        "button_link": "/pages/about"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get Free Workouts & Early App Access",
+        "description": "Join the waitlist and be the first to know when the Sloe Fit app drops.",
+        "button_text": "Sign Up"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection_app",
+    "featured_products",
+    "brand_story",
+    "newsletter"
+  ]
+}
+

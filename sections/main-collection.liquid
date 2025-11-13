@@ -1,0 +1,78 @@
+<section class="py-24" style="background-color: var(--color-bg-default);">
+  <div class="container">
+    
+    <h1 class="text-center" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); margin-bottom: 3rem;">
+      {{ collection.title }}
+    </h1>
+
+    {% if collection.description != blank %}
+      <div class="text-center" style="color: var(--color-text-body); line-height: 1.75; margin-bottom: 3rem; max-width: 768px; margin-left: auto; margin-right: auto;">
+        {{ collection.description }}
+      </div>
+    {% endif %}
+
+    <div class="grid grid-cols-2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+      
+      {% for product in collection.products %}
+        <div class="card product-card">
+          <a href="{{ product.url }}">
+            <div class="product-card-image">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+              {% else %}
+                <span style="color: var(--color-text-body); opacity: 0.5; font-size: 1.125rem; position: relative; z-index: 10;">[Product Image]</span>
+              {% endif %}
+            </div>
+            
+            <div class="p-6">
+              <h3 style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings);">
+                {{ product.title }}
+              </h3>
+              
+              <p style="font-size: 1.125rem; color: var(--color-text-body); margin-top: 0.5rem;">
+                {{ product.price | money }}
+              </p>
+              
+              <span class="btn btn-primary" style="margin-top: 1.25rem; display: inline-block; font-size: 0.875rem;">
+                View Product
+              </span>
+            </div>
+          </a>
+        </div>
+      {% else %}
+        <div style="grid-column: 1 / -1; text-align: center; color: var(--color-text-body); padding: 3rem;">
+          <p>No products in this collection.</p>
+        </div>
+      {% endfor %}
+      
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div style="margin-top: 3rem; text-align: center;">
+        {{ paginate | default_pagination }}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    .grid-cols-2 {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  
+  .product-card a {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}
+

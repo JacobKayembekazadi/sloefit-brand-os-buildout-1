@@ -1,0 +1,97 @@
+<section class="py-24" style="background-color: var(--color-bg-default);">
+  <div class="container" style="max-width: 900px;">
+    
+    <h1 class="text-center" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); margin-bottom: 3rem;">
+      Shopping Cart
+    </h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="/cart" method="post" novalidate>
+        
+        <div style="margin-bottom: 2rem;">
+          {% for item in cart.items %}
+            <div class="card" style="margin-bottom: 1rem; padding: 1.5rem; display: flex; gap: 1.5rem; align-items: center;">
+              
+              <!-- Product Image -->
+              <div style="flex-shrink: 0; width: 100px;">
+                {% if item.image %}
+                  <img src="{{ item.image | img_url: '200x' }}" alt="{{ item.title }}" style="width: 100%; border-radius: var(--border-radius-btn);">
+                {% endif %}
+              </div>
+
+              <!-- Product Info -->
+              <div style="flex-grow: 1;">
+                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--color-text-headings); margin-bottom: 0.5rem;">
+                  <a href="{{ item.url }}" style="color: inherit;">{{ item.product.title }}</a>
+                </h3>
+                
+                {% unless item.product.has_only_default_variant %}
+                  <p style="color: var(--color-text-body); font-size: 0.875rem;">
+                    {{ item.variant.title }}
+                  </p>
+                {% endunless %}
+                
+                <p style="color: var(--color-text-body); margin-top: 0.5rem;">
+                  {{ item.price | money }}
+                </p>
+              </div>
+
+              <!-- Quantity -->
+              <div>
+                <input type="number" name="updates[]" id="updates_{{ item.key }}" value="{{ item.quantity }}" min="0" style="width: 80px; padding: 8px; background-color: var(--color-bg-card); border: 1px solid var(--color-bg-border); border-radius: var(--border-radius-btn); color: var(--color-text-body);">
+              </div>
+
+              <!-- Line Total -->
+              <div style="text-align: right; min-width: 100px;">
+                <p style="font-size: 1.125rem; font-weight: 700; color: var(--color-text-headings);">
+                  {{ item.line_price | money }}
+                </p>
+              </div>
+
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Cart Totals -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <span style="font-size: 1.25rem; font-weight: 700; color: var(--color-text-headings);">Subtotal</span>
+            <span style="font-size: 1.5rem; font-weight: 700; color: var(--color-text-headings);">{{ cart.total_price | money }}</span>
+          </div>
+
+          <button type="submit" name="update" class="btn btn-secondary" style="width: 100%; margin-bottom: 1rem;">
+            Update Cart
+          </button>
+
+          <button type="submit" name="checkout" class="btn btn-primary btn-lg" style="width: 100%;">
+            Checkout
+          </button>
+
+          <p style="text-align: center; color: var(--color-text-body); font-size: 0.875rem; margin-top: 1rem;">
+            Taxes and shipping calculated at checkout
+          </p>
+        </div>
+
+      </form>
+
+    {% else %}
+      <div class="text-center" style="padding: 3rem;">
+        <p style="color: var(--color-text-body); font-size: 1.125rem; margin-bottom: 2rem;">
+          Your cart is currently empty.
+        </p>
+        <a href="/collections/all" class="btn btn-primary">
+          Continue Shopping
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}
+

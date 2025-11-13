@@ -1,0 +1,77 @@
+<section class="py-24" style="background-color: var(--color-bg-default);">
+  <div class="container text-center" style="max-width: 672px;">
+    
+    <h2 style="font-size: clamp(1.875rem, 3vw, 2.25rem); font-weight: 700; font-family: var(--font-family-heading); color: var(--color-text-headings); line-height: 1.2;">
+      {{ section.settings.heading }}
+    </h2>
+    
+    {% if section.settings.description != blank %}
+      <p style="font-size: 1.125rem; color: var(--color-text-body); margin-top: 1rem; line-height: 1.75;">
+        {{ section.settings.description }}
+      </p>
+    {% endif %}
+    
+    {% form 'customer', class: 'newsletter-form', style: 'margin-top: 2.5rem;' %}
+      {% if form.posted_successfully? %}
+        <div style="color: var(--color-primary); margin-bottom: 1rem;">
+          Thanks for subscribing!
+        </div>
+      {% endif %}
+      
+      {% if form.errors %}
+        <div style="color: #ff4444; margin-bottom: 1rem;">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+      
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      
+      <input 
+        type="email" 
+        name="contact[email]" 
+        placeholder="Enter your email" 
+        aria-label="Email for newsletter"
+        required
+        style="flex-grow: 1;"
+      />
+      
+      <button type="submit" class="btn btn-primary">
+        {{ section.settings.button_text | default: "Sign Up" }}
+      </button>
+      
+    {% endform %}
+    
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Email Newsletter Signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get Free Workouts & Early App Access"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join the waitlist and be the first to know when the Sloe Fit app drops."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Sign Up"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Email Newsletter Signup"
+    }
+  ]
+}
+{% endschema %}
+
