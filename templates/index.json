@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -14,6 +23,7 @@
       "settings": {
         "heading": "Your Personal AI Trainer",
         "description": "Stop guessing. Our AI coach analyzes your performance, adapts your workouts, and provides real-time feedback, all from your phone. It's like having a world-class trainer in your pocket, 24/7.",
+        "image": "shopify://shop_images/sloe_side_profile_3.jpg",
         "button_text": "Learn More About The App",
         "button_link": "/pages/app"
       }
@@ -22,9 +32,10 @@
       "type": "featured-products",
       "settings": {
         "heading": "Fuel Your Performance",
+        "collection": "pieces-collection",
         "products_to_show": 2,
         "button_text": "Shop All",
-        "button_link": "/collections/all"
+        "button_link": "shopify://collections/pieces-collection"
       }
     },
     "brand_story": {
@@ -53,4 +64,3 @@
     "newsletter"
   ]
 }
-
